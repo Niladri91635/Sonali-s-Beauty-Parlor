@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel - Sonali's Beauty Parlor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="/css/admin.css" />
+</head>
+
+<body>
+
+    <!-- LOGIN SCREEN -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-card">
+            <div class="login-logo">🌸</div>
+            <h1 class="login-title">Admin Panel</h1>
+            <p class="login-subtitle">Sonali's Beauty Parlor Management</p>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">Username</label>
+                    <input type="text" id="loginUsername" class="form-input" placeholder="Enter username" required
+                        autocomplete="username" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <div class="password-wrap">
+                        <input type="password" id="loginPassword" class="form-input" placeholder="Enter password"
+                            required autocomplete="current-password" />
+                        <button type="button" class="eye-btn" id="eyeBtn" onclick="togglePassword()">👁</button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" id="loginBtn">Sign In</button>
+                <div class="form-msg" id="loginMsg"></div>
+            </form>
+            <a href="/" class="back-link">← Back to Website</a>
+        </div>
+    </div>
+
+    <!-- ADMIN DASHBOARD -->
+    <div class="admin-layout" id="adminLayout" style="display:none">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">🌸</div>
+                <div>
+                    <div class="sidebar-title">Sonali's Beauty</div>
+                    <div class="sidebar-subtitle">Admin Panel</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard" id="nav-dashboard">
+                    <span class="nav-icon">📊</span> Dashboard
+                </a>
+                <a href="#" class="nav-item" data-page="gallery" id="nav-gallery">
+                    <span class="nav-icon">🖼️</span> Gallery
+                </a>
+                <a href="#" class="nav-item" data-page="services" id="nav-services">
+                    <span class="nav-icon">💄</span> Services
+                </a>
+                <a href="#" class="nav-item" data-page="testimonials" id="nav-testimonials">
+                    <span class="nav-icon">⭐</span> Reviews
+                    <span class="badge" id="pendingBadge" style="display:none"></span>
+                </a>
+                <a href="#" class="nav-item" data-page="messages" id="nav-messages">
+                    <span class="nav-icon">💬</span> Messages
+                    <span class="badge" id="unreadBadge" style="display:none"></span>
+                </a>
+                <a href="#" class="nav-item" data-page="settings" id="nav-settings">
+                    <span class="nav-icon">⚙️</span> Settings
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="/" target="_blank" class="view-site-btn">🌐 View Website</a>
+                <button class="logout-btn" id="logoutBtn">🚪 Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main" id="adminMain">
+            <!-- Top Bar -->
+            <header class="admin-topbar">
+                <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+                <div class="topbar-title" id="topbarTitle">Dashboard</div>
+                <div class="topbar-user">
+                    <span class="user-avatar">👩</span>
+                    <span id="topbarUsername">Admin</span>
+                </div>
+            </header>
+
+            <!-- DASHBOARD PAGE -->
+            <div class="page active" id="page-dashboard">
+                <div class="page-header">
+                    <h2>Welcome back! 🌸</h2>
+                    <p>Here's what's happening with your parlor</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card pink">
+                        <div class="stat-icon">🖼️</div>
+                        <div class="stat-num" id="d-gallery">-</div>
+                        <div class="stat-label">Gallery Images</div>
+                    </div>
+                    <div class="stat-card purple">
+                        <div class="stat-icon">💄</div>
+                        <div class="stat-num" id="d-services">-</div>
+                        <div class="stat-label">Active Services</div>
+                    </div>
+                    <div class="stat-card gold">
+                        <div class="stat-icon">💬</div>
+                        <div class="stat-num" id="d-messages">-</div>
+                        <div class="stat-label">Total Messages <span id="d-unread" class="badge-inline"></span></div>
+                    </div>
+                    <div class="stat-card rose">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-num" id="d-testimonials">-</div>
+                        <div class="stat-label">Reviews <span id="d-pending" class="badge-inline"></span></div>
+                    </div>
+                </div>
+                <div class="quick-actions">
+                    <h3>Quick Actions</h3>
+                    <div class="action-grid">
+                        <button class="action-btn" onclick="goTo('gallery')">
+                            <span>🎬</span>
+                            <strong>Upload Photo / Video</strong>
+                            <p>Add to gallery</p>
+                        </button>
+                        <button class="action-btn" onclick="goTo('services')">
+                            <span>💄</span>
+                            <strong>Add Service</strong>
+                            <p>New service offering</p>
+                        </button>
+                        <button class="action-btn" onclick="goTo('messages')">
+                            <span>💬</span>
+                            <strong>View Messages</strong>
+                            <p>Customer inquiries</p>
+                        </button>
+                        <button class="action-btn" onclick="goTo('settings')">
+                            <span>⚙️</span>
+                            <strong>Edit Settings</strong>
+                            <p>Update parlor info</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GALLERY PAGE -->
+            <div class="page" id="page-gallery">
+                <div class="page-header">
+                    <h2>🎬 Gallery Management</h2>
+                    <button class="btn btn-primary" id="uploadBtn"
+                        onclick="document.getElementById('uploadModal').classList.add('active')">
+                        + Upload Photo / Video
+                    </button>
+                </div>
+                <div class="admin-gallery-grid" id="adminGalleryGrid">
+                    <div class="loading-state">
+                        <div class="spinner"></div>
+                        <p>Loading...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SERVICES PAGE -->
+            <div class="page" id="page-services">
+                <div class="page-header">
+                    <h2>💄 Services Management</h2>
+                    <button class="btn btn-primary" onclick="openServiceModal()">+ Add Service</button>
+                </div>
+                <div class="services-list" id="adminServicesList">
+                    <div class="loading-state">
+                        <div class="spinner"></div>
+                        <p>Loading...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TESTIMONIALS PAGE -->
+            <div class="page" id="page-testimonials">
+                <div class="page-header">
+                    <h2>⭐ Reviews Management</h2>
+                </div>
+                <div class="reviews-list" id="adminReviewsList">
+                    <div class="loading-state">
+                        <div class="spinner"></div>
+                        <p>Loading...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MESSAGES PAGE -->
+            <div class="page" id="page-messages">
+                <div class="page-header">
+                    <h2>💬 Customer Messages</h2>
+                </div>
+                <div class="messages-list" id="adminMessagesList">
+                    <div class="loading-state">
+                        <div class="spinner"></div>
+                        <p>Loading...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SETTINGS PAGE -->
+            <div class="page" id="page-settings">
+                <div class="page-header">
+                    <h2>⚙️ Site Settings</h2>
+                </div>
+                <div class="settings-grid">
+                    <form class="settings-form card" id="settingsForm">
+                        <h3>🌸 Parlor Information</h3>
+                        <div class="form-group">
+                            <label class="form-label">Parlor Name</label>
+                            <input type="text" name="parlor_name" class="form-input" placeholder="Maa Beauty Parlor" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Tagline</label>
+                            <input type="text" name="tagline" class="form-input"
+                                placeholder="Your Beauty, Our Passion" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Hero Tagline (shown on homepage)</label>
+                            <input type="text" name="hero_tagline" class="form-input"
+                                placeholder="Where Beauty Meets Perfection" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">About / Description</label>
+                            <textarea name="about_text" class="form-input" rows="4"
+                                placeholder="About your parlor..."></textarea>
+                        </div>
+                        <hr class="divider" />
+                        <h3>📞 Contact Details</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Phone Number</label>
+                                <input type="text" name="phone" class="form-input" placeholder="+91 98765 43210" />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">WhatsApp Number (with country code)</label>
+                                <input type="text" name="whatsapp" class="form-input" placeholder="+919876543210" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" name="email" class="form-input" placeholder="maabeauty@gmail.com" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Full Address</label>
+                            <textarea name="address" class="form-input" rows="2"
+                                placeholder="123 Beauty Lane, City..."></textarea>
+                        </div>
+                        <hr class="divider" />
+                        <h3>📱 Social Media Links</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Instagram URL</label>
+                                <input type="url" name="instagram" class="form-input"
+                                    placeholder="https://instagram.com/..." />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Facebook URL</label>
+                                <input type="url" name="facebook" class="form-input"
+                                    placeholder="https://facebook.com/..." />
+                            </div>
+                        </div>
+                        <hr class="divider" />
+                        <h3>🏆 Stats Display</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Years of Experience</label>
+                                <input type="text" name="years_experience" class="form-input" placeholder="10+" />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Happy Clients</label>
+                                <input type="text" name="happy_clients" class="form-input" placeholder="5000+" />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Services Count</label>
+                                <input type="text" name="services_count" class="form-input" placeholder="50+" />
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="saveSettingsBtn">💾 Save All Settings</button>
+                        <div class="form-msg" id="settingsMsg"></div>
+                    </form>
+
+                    <div class="card">
+                        <h3>🔐 Change Password</h3>
+                        <form id="changePasswordForm">
+                            <div class="form-group">
+                                <label class="form-label">Current Password</label>
+                                <input type="password" id="currentPassword" class="form-input"
+                                    placeholder="Enter current password" required />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">New Password</label>
+                                <input type="password" id="newPassword" class="form-input"
+                                    placeholder="Enter new password" required />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Confirm New Password</label>
+                                <input type="password" id="confirmPassword" class="form-input"
+                                    placeholder="Confirm new password" required />
+                            </div>
+                            <button type="submit" class="btn btn-primary">Update Password</button>
+                            <div class="form-msg" id="passwordMsg"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- UPLOAD MODAL -->
+    <div class="modal" id="uploadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🎬 Upload Photo or Video</h3>
+                <button class="modal-close"
+                    onclick="document.getElementById('uploadModal').classList.remove('active')">✕</button>
+            </div>
+            <form id="uploadForm" enctype="multipart/form-data">
+                <!-- Media type toggle -->
+                <div class="media-type-tabs" style="display:flex;gap:10px;margin-bottom:16px;">
+                    <button type="button" class="media-tab active" id="tabImage" onclick="switchMediaTab('image')">
+                        📷 Photo
+                    </button>
+                    <button type="button" class="media-tab" id="tabVideo" onclick="switchMediaTab('video')">
+                        🎥 Video
+                    </button>
+                </div>
+
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="imageFile" accept="image/*,video/mp4,video/webm,video/quicktime,video/avi"
+                        style="display:none" required />
+                    <div class="upload-placeholder" id="uploadPlaceholder"
+                        onclick="document.getElementById('imageFile').click()">
+                        <span class="upload-icon" id="uploadIcon">📷</span>
+                        <p id="uploadHintMain">Click or drag to select a photo</p>
+                        <span class="upload-hint" id="uploadHintSub">JPG, PNG, WEBP up to 100MB</span>
+                    </div>
+                    <img id="imagePreview" class="image-preview" alt="Preview" style="display:none" />
+                    <video id="videoPreview" class="image-preview" controls
+                        style="display:none;width:100%;border-radius:8px;max-height:240px;"></video>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Title *</label>
+                    <input type="text" id="uploadTitle" class="form-input" placeholder="e.g. Bridal Makeup Look"
+                        required />
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Category *</label>
+                        <input type="text" id="uploadCategory" class="form-input"
+                            placeholder="e.g. Bridal, Hair, Makeup" required list="categoryList" />
+                        <datalist id="categoryList">
+                            <option value="Bridal">
+                            <option value="Hair">
+                            <option value="Makeup">
+                            <option value="Skin">
+                            <option value="Mehendi">
+                            <option value="Nails">
+                            <option value="Party">
+                        </datalist>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Featured?</label>
+                        <select id="uploadFeatured" class="form-input">
+                            <option value="false">No</option>
+                            <option value="true">Yes (shows larger)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description (Optional)</label>
+                    <input type="text" id="uploadDesc" class="form-input" placeholder="Brief description..." />
+                </div>
+                <div class="upload-progress" id="uploadProgress" style="display:none">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" id="uploadSubmitBtn">📤 Upload</button>
+                <div class="form-msg" id="uploadMsg"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- SERVICE MODAL -->
+    <div class="modal" id="serviceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="serviceModalTitle">💄 Add Service</h3>
+                <button class="modal-close" onclick="closeServiceModal()">✕</button>
+            </div>
+            <form id="serviceForm">
+                <input type="hidden" id="serviceId" />
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Service Name *</label>
+                        <input type="text" id="serviceName" class="form-input" placeholder="e.g. Bridal Makeup"
+                            required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Category *</label>
+                        <input type="text" id="serviceCategory" class="form-input" placeholder="e.g. Bridal, Hair, Skin"
+                            required list="serviceCategoryList" />
+                        <datalist id="serviceCategoryList">
+                            <option value="Bridal">
+                            <option value="Hair">
+                            <option value="Makeup">
+                            <option value="Skin">
+                            <option value="Beauty">
+                            <option value="Mehendi">
+                        </datalist>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description *</label>
+                    <textarea id="serviceDesc" class="form-input" rows="3" placeholder="Describe this service..."
+                        required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Price From (₹)</label>
+                        <input type="number" id="servicePriceFrom" class="form-input" placeholder="500" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Price To (₹)</label>
+                        <input type="number" id="servicePriceTo" class="form-input" placeholder="5000" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Duration</label>
+                        <input type="text" id="serviceDuration" class="form-input" placeholder="1-2 hours" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Icon (Emoji)</label>
+                    <input type="text" id="serviceIcon" class="form-input" placeholder="✨" maxlength="4" />
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" id="serviceSubmitBtn">Save Service</button>
+                <div class="form-msg" id="serviceMsg"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="adminToast"></div>
+
+    <script src="/js/admin.js"></script>
+</body>
+
+</html>
